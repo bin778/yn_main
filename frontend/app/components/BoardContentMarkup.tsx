@@ -1,3 +1,6 @@
+import { BOARD_SLIDER_STYLESHEET_URL } from '../lib/boardSliderConstants';
+import BoardSliderEnhancer from './BoardSliderEnhancer';
+
 export type BoardContentMarkupProps = {
   safeHtml: string;
   className?: string;
@@ -21,5 +24,11 @@ export default function BoardContentMarkup({
     .filter(Boolean)
     .join(' ');
 
-  return <div className={classes} dangerouslySetInnerHTML={{ __html: safeHtml }} />;
+  return (
+    <>
+      <link rel="stylesheet" href={BOARD_SLIDER_STYLESHEET_URL} precedence="default" />
+      <div className={classes} dangerouslySetInnerHTML={{ __html: safeHtml }} />
+      <BoardSliderEnhancer safeHtml={safeHtml} />
+    </>
+  );
 }

@@ -10,7 +10,19 @@ import {
 } from '../../lib/boardPasteTypographyCleanup';
 import { BODY_FONT_SIZES, PARAGRAPH_STYLE_OPTIONS } from '../../lib/boardParagraphStyles';
 
+import { BOARD_SLIDER_STYLESHEET_URL } from '../../../lib/boardSliderConstants';
+
+import { BOARD_SLIDER_BUTTON_NAME, registerBoardSlider } from './boardTinyMceSlider';
 import { BOARD_EDITOR_MIN_HEIGHT } from './constants';
+
+function buildToolbar(hasImageUpload: boolean): string {
+  const mediaGroup = hasImageUpload ? `link image ${BOARD_SLIDER_BUTTON_NAME} table` : 'link image table';
+  return (
+    'undo redo | styles | bold italic underline strikethrough | ' +
+    'forecolor backcolor | alignleft aligncenter alignright | ' +
+    `bullist numlist | blockquote hr | ${mediaGroup} | fullscreen`
+  );
+}
 
 const VALID_STYLE_PROPERTIES = [
   'color',
@@ -169,10 +181,8 @@ export function createBoardTinyMceInit({ onUploadImage }: CreateBoardTinyMceInit
     height: BOARD_EDITOR_MIN_HEIGHT,
     resize: true,
     plugins: ['lists', 'link', 'image', 'table', 'autolink', 'fullscreen'],
-    toolbar:
-      'undo redo | styles | bold italic underline strikethrough | ' +
-      'forecolor backcolor | alignleft aligncenter alignright | ' +
-      'bullist numlist | blockquote hr | link image table | fullscreen',
+    toolbar: buildToolbar(Boolean(onUploadImage)),
+    content_css: BOARD_SLIDER_STYLESHEET_URL,
     style_formats: buildParagraphStyleFormats(),
     extended_valid_elements: EXTENDED_VALID_ELEMENTS,
     valid_styles: {
@@ -197,6 +207,7 @@ export function createBoardTinyMceInit({ onUploadImage }: CreateBoardTinyMceInit
         editor.getBody().setAttribute('class', 'board-editor-body mce-content-body');
       });
       registerTypographyCleanupHandlers(editor);
+      registerBoardSlider(editor, onUploadImage);
     },
   };
 

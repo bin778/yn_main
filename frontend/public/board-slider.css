@@ -1,0 +1,132 @@
+.yn-slider {
+  --yn-slider-footer-height: 36px;
+  --yn-slider-max-image-height: 320px;
+  position: relative;
+  overflow: hidden;
+  margin: 1em 0;
+}
+
+.yn-slider:not(.swiper) {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* 원본 크기를 넘겨 확대하지 않는다: 폭·높이는 auto, 높이 상한만 제한 */
+.yn-slider:not(.swiper) > img,
+.yn-slider .swiper-slide > img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: auto;
+  max-height: var(--yn-slider-max-image-height);
+  margin: 0;
+}
+
+.yn-slider:not(.swiper) > img {
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .yn-slider {
+    --yn-slider-max-image-height: 220px;
+  }
+
+  .yn-slider__nav {
+    display: none;
+  }
+}
+
+.yn-slider.swiper-horizontal {
+  touch-action: pan-y;
+}
+
+.yn-slider .swiper-wrapper {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  box-sizing: content-box;
+  transition-property: transform;
+}
+
+.yn-slider .swiper-slide {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: auto;
+  height: auto;
+}
+
+.yn-slider__nav {
+  position: absolute;
+  top: calc((100% - var(--yn-slider-footer-height)) / 2);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0 0 4px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.yn-slider__nav:hover {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.yn-slider__nav--prev {
+  left: 12px;
+}
+
+.yn-slider__nav--next {
+  right: 12px;
+}
+
+.yn-slider__nav--disabled {
+  opacity: 0.3;
+  cursor: default;
+  pointer-events: none;
+}
+
+.yn-slider__nav--lock {
+  display: none;
+}
+
+.yn-slider__footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: var(--yn-slider-footer-height);
+  padding: 0 4px;
+}
+
+.yn-slider__scrollbar {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: #e5e5e5;
+  touch-action: none;
+}
+
+.yn-slider__scrollbar .swiper-scrollbar-drag {
+  position: relative;
+  height: 100%;
+  border-radius: 2px;
+  background: #222;
+  cursor: grab;
+}
+
+.yn-slider__count {
+  flex-shrink: 0;
+  color: #666;
+  font-size: 13px;
+  line-height: 1;
+}
