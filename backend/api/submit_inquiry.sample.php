@@ -321,7 +321,8 @@ try {
 
     $check_query = "SELECT COUNT(*) as cnt FROM user_inquiry
         WHERE c_tel = :tel AND c_tel != ''
-        AND (c_state IS NULL OR c_state NOT IN ('전화클릭', '카톡클릭'))";
+        AND (c_state IS NULL OR c_state NOT IN ('전화클릭', '카톡클릭'))
+        AND (c_inflow IS NULL OR c_inflow <> '수기등록')";
     $check_stmt = $pdo->prepare($check_query);
     $check_stmt->bindParam(':tel', $safe_tel);
     $check_stmt->execute();
