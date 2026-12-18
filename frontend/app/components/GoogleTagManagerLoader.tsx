@@ -4,7 +4,7 @@ import Script from 'next/script';
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
-import { getGtmId } from '@/app/lib/analyticsConfig';
+import { getGtmAdsId, getGtmId } from '@/app/lib/analyticsConfig';
 
 declare global {
   interface Window {
@@ -25,6 +25,7 @@ function pushPageView(pathname: string): void {
 export default function GoogleTagManagerLoader() {
   const pathname = usePathname();
   const gtmId = getGtmId();
+  const gtmAdsId = getGtmAdsId();
 
   useEffect(() => {
     if (!gtmId) return;
@@ -45,6 +46,13 @@ export default function GoogleTagManagerLoader() {
         `}
       </Script>
       <Script id="gtm-script" src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`} strategy="afterInteractive" />
+      {gtmAdsId && (
+        <Script
+          id="gtm-ads-script"
+          src={`https://www.googletagmanager.com/gtm.js?id=${gtmAdsId}`}
+          strategy="afterInteractive"
+        />
+      )}
       <noscript>
         <iframe
           src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
