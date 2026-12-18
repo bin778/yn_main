@@ -103,28 +103,39 @@ const nextConfig: NextConfig = {
         { source: '/criminal/api/:path*', destination: `${CAFE24}/criminal/api/:path*` },
         { source: '/criminal/admin', destination: `${CAFE24}/criminal/admin/` },
         { source: '/criminal/admin/', destination: `${CAFE24}/criminal/admin/` },
+        { source: '/criminal/admin/:path*/', destination: `${CAFE24}/criminal/admin/:path*/` },
         { source: '/criminal/admin/:path*', destination: `${CAFE24}/criminal/admin/:path*` },
         ...CRIMINAL_LANDING_SLUGS.flatMap(slug => [
           { source: `/criminal/${slug}`, destination: `${CAFE24}/criminal/${slug}/` },
           { source: `/criminal/${slug}/`, destination: `${CAFE24}/criminal/${slug}/` },
+          { source: `/criminal/${slug}/:path*/`, destination: `${CAFE24}/criminal/${slug}/:path*/` },
           { source: `/criminal/${slug}/:path*`, destination: `${CAFE24}/criminal/${slug}/:path*` },
         ]),
         ...FAMILY_LAWCASE_LANDING_SLUGS.flatMap(slug => [
           { source: `/familylawcase/${slug}`, destination: `${CAFE24}/familylawcase/${slug}/` },
           { source: `/familylawcase/${slug}/`, destination: `${CAFE24}/familylawcase/${slug}/` },
+          { source: `/familylawcase/${slug}/:path*/`, destination: `${CAFE24}/familylawcase/${slug}/:path*/` },
           { source: `/familylawcase/${slug}/:path*`, destination: `${CAFE24}/familylawcase/${slug}/:path*` },
         ]),
         /** 보증금 반환 랜딩 — Cafe24 `www/deposit/` */
         { source: '/deposit', destination: `${CAFE24}/deposit/` },
         { source: '/deposit/', destination: `${CAFE24}/deposit/` },
+        { source: '/deposit/:path*/', destination: `${CAFE24}/deposit/:path*/` },
         { source: '/deposit/:path*', destination: `${CAFE24}/deposit/:path*` },
+        /** 성범죄 피해자 상담 랜딩 — Cafe24 `www/victim/` */
+        { source: '/victim', destination: `${CAFE24}/victim/` },
+        { source: '/victim/', destination: `${CAFE24}/victim/` },
+        { source: '/victim/:path*/', destination: `${CAFE24}/victim/:path*/` },
+        { source: '/victim/:path*', destination: `${CAFE24}/victim/:path*` },
         /** 재외동포 랜딩 — Cafe24 `www/overseas-koreans/` (yn_land3 static export) */
         { source: '/overseas-koreans', destination: `${CAFE24}/overseas-koreans/` },
         { source: '/overseas-koreans/', destination: `${CAFE24}/overseas-koreans/` },
+        { source: '/overseas-koreans/:path*/', destination: `${CAFE24}/overseas-koreans/:path*/` },
         { source: '/overseas-koreans/:path*', destination: `${CAFE24}/overseas-koreans/:path*` },
         /** 재외동포·국제 법률상담 소개서 — Cafe24 `www/info/` */
         { source: '/info', destination: `${CAFE24}/info/` },
         { source: '/info/', destination: `${CAFE24}/info/` },
+        { source: '/info/:path*/', destination: `${CAFE24}/info/:path*/` },
         { source: '/info/:path*', destination: `${CAFE24}/info/:path*` },
       ],
 
